@@ -20,6 +20,9 @@ var titleInput =
 var locationInput =
   document.querySelector('#location');
 
+var imagenInput =
+  document.querySelector('#imagen-input');
+
 // ========================================
 // CONFIGURACION FIREBASE
 // ========================================
@@ -546,7 +549,7 @@ function publishPost(post) {
 // EVENTO DEL FORMULARIO
 // ========================================
 
-form.addEventListener('submit', function(event) {
+form.addEventListener('submit', async function(event) {
   event.preventDefault();
 
   if (submitting) {
@@ -563,13 +566,27 @@ form.addEventListener('submit', function(event) {
     return;
   }
 
+  // Subir imagen a Supabase si se seleccionó una
+  var imagenUrlFinal = imageUrl;
+  var file = imagenInput ? imagenInput.files[0] : null;
+
+  if (file) {
+    try {
+      showMessage('Subiendo imagen...');
+      imagenUrlFinal = await subirImagenASupabase(file);
+    } catch (error) {
+      console.error('Error subiendo imagen:', error);
+      showMessage('No se pudo subir la imagen, se usará imagen predeterminada.');
+    }
+  }
+
   var post = {
     id: 'post_' + Date.now() + '_' +
       Math.random().toString(36).slice(2, 10),
 
     title: title,
     location: location,
-    image: imageUrl
+    image: imagenUrlFinal
   };
 
   submitting = true;
@@ -582,6 +599,12 @@ form.addEventListener('submit', function(event) {
   }
 
   publishPost(post)
+    .then(function() {
+      // Limpiar input de imagen tras publicar
+      if (imagenInput) {
+        imagenInput.value = '';
+      }
+    })
     .catch(function(error) {
       console.error(
         'Error publicando:',

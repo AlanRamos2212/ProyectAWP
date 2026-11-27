@@ -1,14 +1,14 @@
 
 {
   "id": "/",
-  "name": "UTEQGram",
-  "short_name": "UTEQGram",
-  "description": "Comparte tus momentos con UTEQGram",
+  "name": "Mi Red Social PWA",
+  "short_name": "MiRedSocial",
+  "description": "Comparte tus momentos con amigos",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#4054b2",
+  "theme_color": "#3b82f6",
   "prefer_related_applications": false,
   "icons": [
     {
