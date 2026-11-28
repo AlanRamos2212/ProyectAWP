@@ -6,8 +6,8 @@ importScripts('/src/js/utility.js');
 // CONFIGURACION
 // ========================================
 
-var CACHE_STATIC_NAME = 'static-v14';
-var CACHE_DYNAMIC_NAME = 'dynamic-v9';
+var CACHE_STATIC_NAME = 'static-v15';
+var CACHE_DYNAMIC_NAME = 'dynamic-v10';
 
 var FIREBASE_URL =
   'https://practicaawp-default-rtdb.firebaseio.com/post.json';
