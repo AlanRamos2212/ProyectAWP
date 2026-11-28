@@ -99,8 +99,7 @@ La aplicación cumple los requisitos de una PWA: es instalable, funciona sin con
 
 ## 4. Vínculo (URL) de la aplicación publicada
 
-- **URL de producción:** `https://practicaawp.web.app`  
-  *(Nota: reemplaza con la URL real que Firebase Hosting te asigne tras hacer `firebase deploy`)*
+- **URL de producción:** `https://practicaawp.web.app`
 - **Consola de Firebase:** `https://console.firebase.google.com/project/practicaawp`
 - **Consola de Supabase:** `https://app.supabase.com/project/wqkvmqgvnujefkzalqha`
 
