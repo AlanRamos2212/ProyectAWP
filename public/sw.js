@@ -10,13 +10,13 @@ var CACHE_STATIC_NAME = 'static-v14';
 var CACHE_DYNAMIC_NAME = 'dynamic-v9';
 
 var FIREBASE_URL =
-  'https://uteqgram-gael-default-rtdb.firebaseio.com/post.json';
+  'https://practicaawp-default-rtdb.firebaseio.com/post.json';
 
 var FIREBASE_BASE =
-  'https://uteqgram-gael-default-rtdb.firebaseio.com/post';
+  'https://practicaawp-default-rtdb.firebaseio.com/post';
 
 var IMAGE_URL =
-  'https://firebasestorage.googleapis.com/v0/b/uteqgram-gael.firebasestorage.app/o/main-image.jpg?alt=media&token=4fdb63e9-7b31-40e2-aa7d-b94b2ec98f69';
+  'https://firebasestorage.googleapis.com/v0/b/practicaawp.firebasestorage.app/o/main-image.jpg?alt=media&token=4fdb63e9-7b31-40e2-aa7d-b94b2ec98f69';
 
 var STATIC_FILES = [
   '/',

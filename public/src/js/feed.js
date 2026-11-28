@@ -28,13 +28,13 @@ var imagenInput =
 // ========================================
 
 var url =
-  'https://uteqgram-gael-default-rtdb.firebaseio.com/post.json';
+  'https://practicaawp-default-rtdb.firebaseio.com/post.json';
 
 var firebaseBase =
-  'https://uteqgram-gael-default-rtdb.firebaseio.com/post';
+  'https://practicaawp-default-rtdb.firebaseio.com/post';
 
 var imageUrl =
-  'https://firebasestorage.googleapis.com/v0/b/uteqgram-gael.firebasestorage.app/o/main-image.jpg?alt=media&token=4fdb63e9-7b31-40e2-aa7d-b94b2ec98f69';
+  'https://firebasestorage.googleapis.com/v0/b/practicaawp.firebasestorage.app/o/main-image.jpg?alt=media&token=4fdb63e9-7b31-40e2-aa7d-b94b2ec98f69';
 
 var currentPosts = [];
 var submitting = false;
@@ -543,6 +543,38 @@ function publishPost(post) {
           return refreshFeed();
         });
     });
+}
+
+// ========================================
+// CONFIGURACION SUPABASE
+// ========================================
+
+var SUPABASE_URL = 'https://wqkvmqgvnujefkzalqha.supabase.co';
+var SUPABASE_ANON_KEY = 'sb_publishable_lli9kyfcNEdXxbhQdUALgA_1AgD-yBH';
+var SUPABASE_BUCKET = 'imagenes';
+
+async function subirImagenASupabase(file) {
+  var ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+  var safeName = Date.now() + '_' + Math.random().toString(36).slice(2, 10) + '.' + ext;
+  var uploadUrl = SUPABASE_URL + '/storage/v1/object/' + SUPABASE_BUCKET + '/' + safeName;
+
+  var response = await fetch(uploadUrl, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Content-Type': file.type || 'application/octet-stream',
+      'x-upsert': 'false'
+    },
+    body: file
+  });
+
+  if (!response.ok) {
+    var text = await response.text().catch(function() { return ''; });
+    throw new Error('Supabase upload failed: ' + response.status + ' ' + text);
+  }
+
+  return SUPABASE_URL + '/storage/v1/object/public/' + SUPABASE_BUCKET + '/' + safeName;
 }
 
 // ========================================

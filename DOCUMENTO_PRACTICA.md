@@ -117,4 +117,4 @@ La aplicación cumple los requisitos de una PWA: es instalable, funciona sin con
 
 ---
 
-> **Nota importante:** Antes de subir a GitHub, reemplaza en `public/src/js/feed.js` el placeholder `TU_SUPABASE_ANON_KEY_AQUI` por tu **anon key** pública de Supabase (Settings → API). Nunca subas la `service_role` o llave secreta al repositorio.
+> **Nota importante:** En `public/src/js/feed.js` se usa la publishable/anon key pública de Supabase (Settings → API) para subir imágenes al bucket `imagenes`. Nunca subas la `service_role` o una llave secreta al repositorio.
